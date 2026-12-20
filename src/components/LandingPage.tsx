@@ -1,5 +1,6 @@
 import { LandingScreenshot } from "@/components/LandingScreenshot";
 import { VisitTracker } from "@/components/VisitTracker";
+import { FREE_PERIOD_MESSAGE, FREE_UNTIL_LABEL } from "@/lib/freePeriod";
 import Link from "next/link";
 
 const CHECK_PATH = "M4 12.5l5.5 5.5L20 7";
@@ -212,7 +213,7 @@ export function LandingPage() {
               Log in
             </Link>
             <Link className="btn btn--primary btn--sm" href="/signup">
-              Start free trial
+              Start free
             </Link>
           </div>
         </div>
@@ -232,11 +233,11 @@ export function LandingPage() {
               </p>
               <div className="landing-hero-cta">
                 <Link className="btn btn--primary btn--lg" href="/signup">
-                  Start your 14-day free trial
+                  Start free
                 </Link>
                 <span className="landing-note">
                   <CheckIcon size={14} />
-                  No card needed.
+                  Free until {FREE_UNTIL_LABEL}. No card needed.
                 </span>
               </div>
             </div>
@@ -353,9 +354,9 @@ export function LandingPage() {
             <div className="landing-section-head landing-section-head--center">
               <p className="landing-label">Pricing</p>
               <h2 className="landing-h2" id="pricing-title">
-                One plan. Try it free for 14 days.
+                Free for every user until {FREE_UNTIL_LABEL}.
               </h2>
-              <p className="landing-lede">Everything included, on either plan. No card needed to start.</p>
+              <p className="landing-lede">After that, one plan with everything included. No card needed to start.</p>
             </div>
             <div className="landing-plans">
               <article className="card landing-plan">
@@ -376,7 +377,7 @@ export function LandingPage() {
                   </li>
                 </ul>
                 <Link className="btn btn--outline" href="/signup">
-                  Start free trial
+                  Start free
                 </Link>
               </article>
               <article className="card landing-plan landing-plan--best">
@@ -396,18 +397,18 @@ export function LandingPage() {
                     <CheckIcon /> One payment a year
                   </li>
                   <li>
-                    <CheckIcon /> Same 14-day free trial first
+                    <CheckIcon /> Free until {FREE_UNTIL_LABEL}
                   </li>
                 </ul>
                 <Link className="btn btn--primary" href="/signup">
-                  Start free trial
+                  Start free
                 </Link>
               </article>
             </div>
             <div className="landing-pricing-foot">
               <p className="landing-vat">No VAT on top: the price you see is the price you pay.</p>
               <p className="landing-beta-note">
-                Free for everyone during the closed beta. Pricing starts when we launch publicly.
+                {FREE_PERIOD_MESSAGE} We&apos;ll give you notice before any charge starts.
               </p>
             </div>
           </div>
@@ -438,9 +439,9 @@ export function LandingPage() {
               <h2 id="final-title">Book your next job tighter.</h2>
               <p>Add one job and see which day it belongs on.</p>
               <Link className="btn btn--primary btn--lg" href="/signup">
-                Start your 14-day free trial
+                Start free
               </Link>
-              <p className="landing-note">No card needed.</p>
+              <p className="landing-note">Free until {FREE_UNTIL_LABEL}. No card needed.</p>
             </div>
           </div>
         </section>

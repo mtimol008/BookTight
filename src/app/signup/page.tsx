@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SignUpForm } from "@/components/SignUpForm";
 import { VisitTracker } from "@/components/VisitTracker";
 import { Footer } from "@/components/Footer";
+import { FREE_PERIOD_MESSAGE } from "@/lib/freePeriod";
 
 export const metadata: Metadata = {
   title: "Sign up",
@@ -18,6 +19,9 @@ export default function SignUpPage() {
         <div className="tagline" style={{ marginTop: 6 }}>
           Job scheduling, sorted by geography
         </div>
+        <p className="note" style={{ marginTop: 10 }}>
+          {FREE_PERIOD_MESSAGE}
+        </p>
       </div>
 
       <div className="card">

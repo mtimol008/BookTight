@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { getCurrentSubscription } from "@/lib/subscriptions";
+import { isPaywallEnabled } from "@/lib/paywallConfig";
+import { FREE_PERIOD_ENDS_AT, FREE_PERIOD_MESSAGE } from "@/lib/freePeriod";
 import { createCheckoutSession, createPortalSession } from "./actions";
 
 export const metadata: Metadata = {
@@ -55,6 +57,15 @@ export default async function BillingPage({
   const trialEnded =
     !trialActive && !!subscription.trial_ends_at && !subscription.stripe_subscription_id;
 
+  // While the paywall is off, everyone is free until the end of the free
+  // period, so the trial dates above don't mean anything to the user yet.
+  // A comped date is only shown instead if it runs past the free period.
+  const paywallOn = isPaywallEnabled();
+  const compedActive =
+    !!subscription.comped_until &&
+    new Date(subscription.comped_until) > new Date() &&
+    (paywallOn || new Date(subscription.comped_until) > FREE_PERIOD_ENDS_AT);
+
   return (
     <AppShell>
       <div className="screen-head">
@@ -101,15 +112,17 @@ export default async function BillingPage({
               </button>
             </form>
           </>
-        ) : subscription.comped_until && new Date(subscription.comped_until) > new Date() ? (
+        ) : compedActive ? (
           // Comped: no subscribe nag at all — this account doesn't need to
           // pay, full stop, not just "doesn't need to yet".
           <p>
-            Free until <strong>{formatDate(subscription.comped_until)}</strong>.
+            Free until <strong>{formatDate(subscription.comped_until!)}</strong>.
           </p>
         ) : (
           <>
-            {trialActive ? (
+            {!paywallOn ? (
+              <p>{FREE_PERIOD_MESSAGE}</p>
+            ) : trialActive ? (
               <p>
                 Free trial — ends <strong>{formatDate(subscription.trial_ends_at!)}</strong>.
               </p>
