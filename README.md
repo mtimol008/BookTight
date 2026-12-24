@@ -119,6 +119,13 @@ the Supabase SQL Editor (or with a service-role client):
 select * from public.page_visit_counts order by visit_date desc;
 ```
 
+### Vercel Web Analytics
+
+`src/components/WebAnalytics.tsx` (in the root layout) sends cookie-free page
+views to the project's Analytics tab in Vercel. It covers every page, signed in
+or out, and strips everything from the address except the path and `?ref=`.
+Privacy sections 3f, 4, 5, 7 and 8 describe it; keep them in step.
+
 ### Before switching anything on: check the legal pages still match reality
 
 `src/app/terms/page.tsx` and `src/app/privacy/page.tsx` both carry a comment at the top of the file for this reason: re-read any claim about backups, uptime, or a hosting region against whatever plan tier is *actually* running that day — not a tier that would be nice to have. (A backup-retention promise in Privacy section 8 was found inaccurate for exactly this reason once, and fixed — see that section for the current, accurate wording.) Do this check again before switching on the paywall, and again before going live, since both are moments the business is making a bigger promise to more people.

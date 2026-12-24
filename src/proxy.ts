@@ -107,7 +107,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // _vercel/ is Vercel's own Web Analytics script and page-view endpoint,
+  // which signed-out visitors need to reach.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|_vercel/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

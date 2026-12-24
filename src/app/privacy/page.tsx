@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       <div className="card" style={{ maxWidth: 560, margin: "0 auto" }}>
         <h1 className="screen-title" style={{ marginBottom: 10 }}>Privacy Policy</h1>
         <p className="legal-meta">
-          Last updated: 21 November 2026 &middot; Version: {TERMS_VERSION}
+          Last updated: 24 December 2026 &middot; Version: {TERMS_VERSION}
         </p>
 
         <div className="legal-doc">
@@ -88,6 +88,15 @@ export default function PrivacyPage() {
             browser storage, session or any identifier with it, and these counts cannot be linked
             back to you.
           </p>
+          <p>
+            f) <strong>Page views (Vercel Web Analytics):</strong> when you open a page, our
+            hosting provider Vercel records the page, the time, the site you came from, the
+            optional <code>?ref=</code> link label, your approximate location (such as city),
+            and your browser, operating system and device type. To count visitors, Vercel turns
+            details of the request into a code that it discards after 24 hours. It sets no
+            cookies and does not follow you across other websites. We remove everything else
+            from the page address before it is sent.
+          </p>
 
           <h2>4. Why we use it, and our legal basis</h2>
           <ul>
@@ -106,6 +115,11 @@ export default function PrivacyPage() {
               Anonymous page totals, to see which pages and referral links get used:{" "}
               <strong>legitimate interests</strong> (understanding and improving the site). These
               totals contain no personal data.
+            </li>
+            <li>
+              Page views through Vercel Web Analytics, to see how many people visit and which
+              pages they use: <strong>legitimate interests</strong> (understanding and improving
+              the site).
             </li>
             <li>
               Account emails such as confirmation, password reset and service notices:{" "}
@@ -133,7 +147,7 @@ export default function PrivacyPage() {
               Germany.
             </li>
             <li>
-              <strong>Vercel:</strong> hosting. Our application servers run in Frankfurt, Germany.
+              <strong>Vercel:</strong> hosting and page-view statistics. Our application servers run in Frankfurt, Germany.
               Vercel&rsquo;s global network also delivers the site and may handle requests briefly
               in other locations.
             </li>
@@ -170,7 +184,8 @@ export default function PrivacyPage() {
             provider, and a security cookie from Cloudflare Turnstile on the sign-up, sign-in and
             password-reset pages. We use no analytics or advertising cookies, so there is no
             cookie banner. The anonymous visit counts above use no cookies or browser storage
-            either &mdash; just one short request from the page. If that changes, we will ask first.
+            either &mdash; just one short request from the page. Vercel Web Analytics sets no cookies
+            either. If that changes, we will ask first.
           </p>
           <p>
             <strong>Calendar feed:</strong> if you turn on the calendar feed, we create a private
@@ -206,6 +221,11 @@ export default function PrivacyPage() {
               <strong>Anonymous visit counts:</strong> kept only as daily totals (day, page, link
               label, device and count). They contain no personal data and are not linked to
               anyone.
+            </li>
+            <li>
+              <strong>Vercel page views:</strong> the code used to count visitors is discarded
+              after 24 hours. Vercel keeps the page-view statistics under its own retention
+              periods.
             </li>
             <li>
               <strong>Billing records:</strong> for as long as tax law requires.
